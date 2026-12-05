@@ -1,0 +1,31 @@
+{
+  "manifest_version": 2,
+  "name": "AdShield Blocker",
+  "version": "1.0.0",
+  "description": "Lightweight ad and tracker blocker for faster browsing.",
+  "permissions": [
+    "storage",
+    "*://*.chess.com/*",
+    "*://*.lichess.org/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.chess.com/*", "*://*.lichess.org/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "AdShield Blocker"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "adshield-blocker@local"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AdShield Blocker</title>
+  <style>
+    body {
+      width: 260px;
+      margin: 0;
+      padding: 12px;
+      background: #111827;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+    }
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 15px;
+      color: #4ade80;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    input[type="range"] {
+      width: 120px;
+    }
+    select {
+      background: #1f2937;
+      color: #f3f4f6;
+      border: 1px solid #374151;
+      border-radius: 4px;
+      padding: 3px 6px;
+    }
+    .hint {
+      font-size: 11px;
+      color: #9ca3af;
+      border-top: 1px solid #1f2937;
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>AdShield Blocker</h1>
+  <div class="row">
+    <label for="enabled">Enabled</label>
+    <input id="enabled" type="checkbox">
+  </div>
+  <div class="row">
+    <label for="streamproof">Streamproof (OBS/Share hidden)</label>
+    <input id="streamproof" type="checkbox">
+  </div>
+  <div class="row">
+    <label for="onlyMyTurn">My turn only</label>
+    <input id="onlyMyTurn" type="checkbox">
+  </div>
+  <div class="row">
+    <label for="elo">Elo: <span id="eloVal">1700</span></label>
+    <input id="elo" type="range" min="800" max="3190" step="50">
+  </div>
+  <div class="row">
+    <label for="depth">Depth: <span id="depthVal">12</span></label>
+    <input id="depth" type="range" min="6" max="20" step="1">
+  </div>
+  <div class="row">
+    <label for="multipv">Arrows</label>
+    <select id="multipv">
+      <option value="1">1 move</option>
+      <option value="2">2 moves</option>
+      <option value="3">3 moves</option>
+    </select>
+  </div>
+  <div class="hint">Page shortcut: <b>Alt + B</b> (On/Off)</div>
+  <script src="popup.js"></script>
+</body>
+</html>
